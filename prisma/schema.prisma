@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BlockKind {
+  text
+  quote
+  checklist
+  task
+}
+
+enum ProgressStatus {
+  started
+  done
+}
+
+enum OrderPlan {
+  course
+  library
+}
+
+enum OrderStatus {
+  pending
+  paid
+  canceled
+}
+
+model User {
+  id               String     @id @default(cuid())
+  email            String?    @unique
+  telegramId       String?    @unique @map("telegram_id")
+  telegramUsername String?    @map("telegram_username")
+  name             String
+  createdAt        DateTime   @default(now()) @map("created_at")
+  hasCourse        Boolean    @default(false) @map("has_course")
+  libraryUntil     DateTime?  @map("library_until")
+
+  progress  Progress[]
+  bookmarks Bookmark[]
+  reviews   Review[]
+  orders    Order[]
+
+  @@map("users")
+}
+
+model AuthToken {
+  id               String    @id @default(cuid())
+  token            String    @unique
+  code             String
+  telegramId       String    @map("telegram_id")
+  telegramUsername String?   @map("telegram_username")
+  name             String
+  nextPath         String?   @map("next_path")
+  expiresAt        DateTime  @map("expires_at")
+  usedAt           DateTime? @map("used_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+
+  @@index([code, expiresAt])
+  @@map("auth_tokens")
+}
+
+model Lesson {
+  id        String        @id @default(cuid())
+  slug      String        @unique
+  module    String
+  ord       Int           @unique
+  title     String
+  summary   String
+  outcome   String
+  minutes   Int
+  isFree    Boolean       @default(true) @map("is_free")
+  published Boolean       @default(true)
+
+  blocks    LessonBlock[]
+  progress  Progress[]
+  bookmarks Bookmark[]
+
+  @@map("lessons")
+}
+
+model LessonBlock {
+  id       String    @id @default(cuid())
+  lessonId String    @map("lesson_id")
+  ord      Int
+  kind     BlockKind
+  heading  String?
+  body     Json
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, ord])
+  @@map("lesson_blocks")
+}
+
+model Progress {
+  id       String         @id @default(cuid())
+  userId   String         @map("user_id")
+  lessonId String         @map("lesson_id")
+  readAt   DateTime       @default(now()) @map("read_at")
+  status   ProgressStatus @default(started)
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("progress")
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  lessonId  String   @map("lesson_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("bookmarks")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String?  @map("user_id")
+  name      String
+  role      String   @default("")
+  body      String
+  isDraft   Boolean  @default(true) @map("is_draft")
+  published Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("reviews")
+}
+
+model Order {
+  id        String      @id @default(cuid())
+  userId    String      @map("user_id")
+  plan      OrderPlan
+  amount    Int
+  status    OrderStatus @default(pending)
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, plan, status])
+  @@map("orders")
+}
