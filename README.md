@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/LookForExcuses/synapse-workshop/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-0B5D94?style=flat-square&labelColor=0D1117" alt="Release v1.0.0"></a>
+  <a href="https://github.com/LookForExcuses/synapse-workshop/releases"><img src="https://img.shields.io/github/downloads/LookForExcuses/synapse-workshop/total?style=flat-square&label=downloads&color=34D399&labelColor=0D1117" alt="GitHub Downloads"></a>
   <a href="https://workshop.labsnotes.xyz"><img src="https://img.shields.io/badge/live-workshop.labsnotes.xyz-1C1C1A?style=flat-square&labelColor=0D1117" alt="Live Workshop"></a>
   <img src="https://img.shields.io/badge/Next.js-15-94A3B8?style=flat-square&labelColor=0D1117" alt="Next.js 15">
   <img src="https://img.shields.io/badge/Prisma-PostgreSQL-94A3B8?style=flat-square&labelColor=0D1117" alt="Prisma + PostgreSQL">
