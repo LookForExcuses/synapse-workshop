@@ -15,6 +15,11 @@ const NAV_LINKS = [
   { href: '/#faq', label: 'FAQ' },
 ];
 
+const ECOSYSTEM_LINKS = [
+  { href: 'https://labsnotes.xyz', label: 'Блог' },
+  { href: 'https://labsnotes.xyz/office', label: '3D Офис' },
+];
+
 export function SiteHeader({ user }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -32,7 +37,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
           {WORKSHOP_META.brand}
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Основная навигация">
+        <nav className="hidden items-center gap-5 md:flex" aria-label="Основная навигация">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
@@ -42,6 +47,21 @@ export function SiteHeader({ user }: SiteHeaderProps) {
             >
               {item.label}
             </Link>
+          ))}
+          <span
+            aria-hidden="true"
+            className="h-3.5 w-px"
+            style={{ backgroundColor: 'var(--line)' }}
+          />
+          {ECOSYSTEM_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm no-underline transition-colors hover:opacity-100"
+              style={{ color: 'var(--muted)' }}
+            >
+              {item.label}
+            </a>
           ))}
         </nav>
 
@@ -84,11 +104,22 @@ export function SiteHeader({ user }: SiteHeaderProps) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="border-b py-2.5 text-sm no-underline last:border-b-0"
+                className="border-b py-2.5 text-sm no-underline"
                 style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
               >
                 {item.label}
               </Link>
+            ))}
+            {ECOSYSTEM_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="border-b py-2.5 text-sm no-underline last:border-b-0"
+                style={{ borderColor: 'var(--line)', color: 'var(--muted)' }}
+              >
+                {item.label}
+              </a>
             ))}
           </div>
         </nav>

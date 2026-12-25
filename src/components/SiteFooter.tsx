@@ -76,12 +76,19 @@ export function SiteFooter() {
               <li>
                 <a
                   href="https://labsnotes.xyz"
-                  target="_blank"
-                  rel="noreferrer"
                   className="no-underline hover:underline"
                   style={{ color: 'var(--body)' }}
                 >
-                  {WORKSHOP_META.parentDomain}
+                  Блог {WORKSHOP_META.parentDomain}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://labsnotes.xyz/office"
+                  className="no-underline hover:underline"
+                  style={{ color: 'var(--body)' }}
+                >
+                  3D Офис агентов
                 </a>
               </li>
             </ul>
