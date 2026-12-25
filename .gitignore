@@ -7,5 +7,6 @@ prisma/*.db
 prisma/*.db-journal
 coverage/
 *.log
+*.tsbuildinfo
 .vercel
 .env*
